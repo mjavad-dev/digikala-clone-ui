@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلون صفحه اصلی دیجی‌کالا</title>
+
+  <link rel="stylesheet" href="https://c7n.ir/fonts/sahel/load.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --red: #ef4056;
+      --red-dark: #d32f45;
+      --text: #23254e;
+      --muted: #81858b;
+      --line: #e0e0e2;
+      --bg: #f5f5f5;
+      --white: #ffffff;
+      --green: #00a049;
+      --blue: #19bfd3;
+      --orange: #ff8042;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Sahel', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1320px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* top banner */
+    .top-banner {
+      background: linear-gradient(90deg, #b91c1c, #ef4444, #fb7185);
+      color: white;
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* header */
+    .header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+
+    .header-main {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-main .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+      max-width: 620px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 46px;
+      border: 1px solid transparent;
+      background: #f0f0f1;
+      border-radius: 12px;
+      padding: 0 46px 0 16px;
+      font-size: 14px;
+      transition: 0.25s;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      background: white;
+      border-color: var(--red);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      width: 20px;
+      height: 20px;
+    }
+
+    .header-actions {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .header-nav {
+      background: white;
+      height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu a {
+      color: #62666d;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu a.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .location {
+      color: #62666d;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* hero slider */
+    .section {
+      margin-top: 18px;
+    }
+
+    .slider {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.45s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      min-height: 320px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: white;
+    }
+
+    .slide:nth-child(1) {
+      background: linear-gradient(135deg, #ef4056, #ff7a59);
+    }
+
+    .slide:nth-child(2) {
+      background: linear-gradient(135deg, #00bfd6, #3b82f6);
+    }
+
+    .slide:nth-child(3) {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+    }
+
+    .hero-content h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .hero-content p {
+      font-size: 15px;
+      opacity: 0.95;
+      margin-bottom: 18px;
+      max-width: 520px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: white;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hero-illustration {
+      width: 320px;
+      max-width: 42%;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .slider-controls {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      margin-right: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: white;
+    }
+
+    /* quick services */
+    .quick-services {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 14px;
+    }
+
+    .service-item {
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .service-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 8px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffe5e8, #fff1f2);
+      display: grid;
+      place-items: center;
+      color: var(--red);
+    }
+
+    .service-item span {
+      display: block;
+      font-size: 12px;
+      color: #3f4064;
+    }
+
+    /* categories */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .categories {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 18px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 18px 10px;
+    }
+
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .category-item:hover {
+      background: #fafafa;
+      transform: translateY(-4px);
+    }
+
+    .category-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef2f2, #f3f4f6);
+      display: grid;
+      place-items: center;
+      color: var(--red);
+      border: 1px solid #f1f1f1;
+    }
+
+    .category-item p {
+      font-size: 13px;
+      color: #3f4064;
+      font-weight: 600;
+    }
+
+    /* amazing */
+    .amazing-section {
+      background: linear-gradient(135deg, #ef394e 0%, #d72f4a 100%);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .amazing-side {
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .amazing-side h3 {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .amazing-side p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .see-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .amazing-products {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      transition: 0.25s;
+      min-height: 100%;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .product-image {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f8fafc, #eef2f7);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .discount-badge {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: var(--red);
+      color: white;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-size: 13px;
+      color: #3f4064;
+      min-height: 44px;
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #3f4064;
+    }
+
+    .price-unit {
+      color: #62666d;
+      font-size: 12px;
+    }
+
+    .old-price {
+      display: block;
+      text-align: left;
+      color: #a1a3a8;
+      text-decoration: line-through;
+      font-size: 12px;
+      padding-left: 4px;
+    }
+
+    /* banners */
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .banner {
+      min-height: 180px;
+      border-radius: 18px;
+      overflow: hidden;
+      color: white;
+      position: relative;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .banner.green {
+      background: linear-gradient(135deg, #00a049, #34d399);
+    }
+
+    .banner.blue {
+      background: linear-gradient(135deg, #0284c7, #22d3ee);
+    }
+
+    .banner h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .banner p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    /* products section */
+    .products-section {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .products-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .products-header a {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 28px;
+      background: #424750;
+      color: white;
+      padding: 40px 0 20px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .back-top {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .footer-col li:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* common icon size */
+    .svg-18 { width: 18px; height: 18px; }
+    .svg-20 { width: 20px; height: 20px; }
+    .svg-24 { width: 24px; height: 24px; }
+    .svg-28 { width: 28px; height: 28px; }
+    .svg-36 { width: 36px; height: 36px; }
+    .svg-44 { width: 44px; height: 44px; }
+    .svg-72 { width: 72px; height: 72px; }
+
+    /* responsive */
+    @media (max-width: 1200px) {
+      .quick-services {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .amazing-products,
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .header-main .row {
+        flex-wrap: wrap;
+      }
+
+      .search-box {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .amazing-section {
+        grid-template-columns: 1fr;
+      }
+
+      .banner-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .slide {
+        min-height: 280px;
+      }
+
+      .hero-content h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-nav {
+        display: none;
+      }
+
+      .quick-services {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .amazing-products,
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .slide {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-illustration {
+        max-width: 180px;
+        width: 100%;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        width: min(100% - 20px, 1320px);
+      }
+
+      .logo {
+        min-width: auto;
+        font-size: 20px;
+      }
+
+      .header-actions {
+        margin-right: 0;
+      }
+
+      .btn-login span {
+        display: none;
+      }
+
+      .quick-services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .slide {
+        min-height: 260px;
+        padding: 22px;
+      }
+
+      .hero-content h2 {
+        font-size: 22px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BANNER -->
+  <div class="top-banner">
+    ارسال رایگان برای خریدهای بالای ۲ میلیون تومان
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-main">
+      <div class="container row">
+        <div class="logo">
+          <div class="logo-badge">
+            <svg class="svg-24" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6H18V18H6V6Z" fill="white"/>
+              <path d="M9 9H15V15H9V9Z" fill="#ef4056"/>
+            </svg>
+          </div>
+          <span>digikala</span>
+        </div>
+
+        <div class="search-box">
+          <input type="text" placeholder="جستجو در دیجی‌کالا..." />
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20L17 17"></path>
+          </svg>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-login">
+            <svg class="svg-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3H18A2 2 0 0 1 20 5V19A2 2 0 0 1 18 21H15"></path>
+              <path d="M10 17L15 12L10 7"></path>
+              <path d="M15 12H4"></path>
+            </svg>
+            <span>ورود | ثبت‌نام</span>
+          </button>
+
+          <button class="icon-btn" aria-label="سبد خرید">
+            <svg class="svg-20" viewBox="0 0 24 24" fill="none" stroke="#3f4064" stroke-width="2">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4H5L7.2 15H18.2L20 7H6.2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-nav">
+      <div class="container nav-wrap">
+        <nav class="menu">
+          <a href="#" class="active">
+            <svg class="svg-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            دسته‌بندی کالاها
+          </a>
+          <a href="#">شگفت‌انگیزها</a>
+          <a href="#">سوپرمارکت</a>
+          <a href="#">پرفروش‌ترین‌ها</a>
+          <a href="#">تخفیف‌ها</a>
+          <a href="#">سوالی دارید؟</a>
+          <a href="#">در دیجی‌کالا بفروشید</a>
+        </nav>
+
+        <div class="location">
+          <svg class="svg-18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <path d="M12 21S5 14.7 5 9.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21Z"></path>
+            <circle cx="12" cy="9.5" r="2.5"></circle>
+          </svg>
+          لطفاً شهر خود را انتخاب کنید
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SLIDER -->
+    <section class="section slider" aria-label="اسلایدر">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <div class="hero-content">
+            <h2>جشنواره تخفیف دیجیتال</h2>
+            <p>انواع کالاهای دیجیتال، لوازم جانبی و گجت‌های کاربردی با قیمت ویژه و ارسال سریع.</p>
+            <a href="#" class="hero-btn">مشاهده محصولات</a>
+          </div>
+          <div class="hero-illustration">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <rect x="18" y="18" width="64" height="64" rx="14" fill="white" fill-opacity="0.9"/>
+              <rect x="28" y="28" width="44" height="44" rx="10" fill="#ef4056"/>
+              <circle cx="50" cy="50" r="10" fill="white"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="hero-content">
+            <h2>خانه و آشپزخانه مدرن</h2>
+            <p>از وسایل برقی تا نظم‌دهنده‌های منزل؛ همه‌چیز برای یک خانه‌ی هوشمند و شیک.</p>
+            <a href="#" class="hero-btn">خرید لوازم خانه</a>
+          </div>
+          <div class="hero-illustration">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M20 45L50 20L80 45V78H20V45Z" fill="white" fill-opacity="0.92"/>
+              <rect x="42" y="56" width="16" height="22" rx="4" fill="#0ea5e9"/>
+              <rect x="28" y="48" width="12" height="12" rx="3" fill="#bae6fd"/>
+              <rect x="60" y="48" width="12" height="12" rx="3" fill="#bae6fd"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="hero-content">
+            <h2>مد و پوشاک با استایل تازه</h2>
+            <p>جدیدترین مدل‌های پوشاک زنانه، مردانه و بچگانه با تنوع بالا و قیمت مناسب.</p>
+            <a href="#" class="hero-btn">مشاهده استایل‌ها</a>
+          </div>
+          <div class="hero-illustration">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M35 25L50 18L65 25L72 40L60 47V78H40V47L28 40L35 25Z" fill="white" fill-opacity="0.92"/>
+              <path d="M44 28H56L54 38H46L44 28Z" fill="#a855f7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" id="nextBtn" aria-label="بعدی">
+          <svg class="svg-18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2">
+            <path d="M9 18L15 12L9 6"></path>
+          </svg>
+        </button>
+
+        <button class="slider-btn" id="prevBtn" aria-label="قبلی">
+          <svg class="svg-18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2">
+            <path d="M15 18L9 12L15 6"></path>
+          </svg>
+        </button>
+
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <!-- QUICK SERVICES -->
+    <section class="section quick-services">
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+            <line x1="11" y1="18" x2="13" y2="18"></line>
+          </svg>
+        </div>
+        <span>موبایل</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+            <path d="M8 21H16"></path>
+            <path d="M12 17V21"></path>
+          </svg>
+        </div>
+        <span>کالای دیجیتال</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7H20L18 20H6L4 7Z"></path>
+            <path d="M9 10V5A3 3 0 0 1 15 5V10"></path>
+          </svg>
+        </div>
+        <span>مد و پوشاک</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 11L12 4L21 11"></path>
+            <path d="M5 10V20H19V10"></path>
+          </svg>
+        </div>
+        <span>خانه و آشپزخانه</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="3"></circle>
+            <path d="M6 20C6 16.7 8.7 14 12 14C15.3 14 18 16.7 18 20"></path>
+          </svg>
+        </div>
+        <span>زیبایی و سلامت</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 3V12"></path>
+            <path d="M10 3V12"></path>
+            <path d="M8 12V21"></path>
+            <path d="M15 3C17 3 18 5 18 7V21"></path>
+          </svg>
+        </div>
+        <span>سوپرمارکت</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 21L12 16L17 21"></path>
+            <path d="M12 16V3"></path>
+          </svg>
+        </div>
+        <span>فروشنده شو</span>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">
+          <svg class="svg-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </div>
+        <span>بیشتر</span>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories">
+      <h2 class="section-title">خرید بر اساس دسته‌بندی</h2>
+      <div class="categories-grid">
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+              <line x1="11" y1="18" x2="13" y2="18"></line>
+            </svg>
+          </div>
+          <p>موبایل</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+              <path d="M8 21H16"></path>
+              <path d="M12 17V21"></path>
+            </svg>
+          </div>
+          <p>لپ‌تاپ</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 7H20L18 20H6L4 7Z"></path>
+              <path d="M9 10V5A3 3 0 0 1 15 5V10"></path>
+            </svg>
+          </div>
+          <p>پوشاک</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 11L12 4L21 11"></path>
+              <path d="M5 10V20H19V10"></path>
+            </svg>
+          </div>
+          <p>خانه</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="3"></circle>
+              <path d="M6 20C6 16.7 8.7 14 12 14C15.3 14 18 16.7 18 20"></path>
+            </svg>
+          </div>
+          <p>زیبایی</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 3V12"></path>
+              <path d="M10 3V12"></path>
+              <path d="M8 12V21"></path>
+              <path d="M15 3C17 3 18 5 18 7V21"></path>
+            </svg>
+          </div>
+          <p>سوپرمارکت</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 19V10"></path>
+              <path d="M12 19V5"></path>
+              <path d="M18 19V13"></path>
+            </svg>
+          </div>
+          <p>ورزش</p>
+        </div>
+
+        <div class="category-item">
+          <div class="category-circle">
+            <svg class="svg-44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+              <path d="M8 8H16V16H8Z"></path>
+            </svg>
+          </div>
+          <p>اسباب‌بازی</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMAZING -->
+    <section class="section amazing-section">
+      <div class="amazing-side">
+        <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+          <path d="M25 60C25 42 38 30 50 30C62 30 75 42 75 60C75 75 62 82 50 82C38 82 25 75 25 60Z" fill="white" fill-opacity="0.9"/>
+          <path d="M50 18L56 31H44L50 18Z" fill="#fff"/>
+          <path d="M38 54H62L50 72L38 54Z" fill="#ef4056"/>
+        </svg>
+        <h3>پیشنهاد شگفت‌انگیز</h3>
+        <p>فرصت محدود برای خرید با تخفیف ویژه</p>
+        <a href="#" class="see-all">مشاهده همه</a>
+      </div>
+
+      <div class="amazing-products">
+        <article class="product-card">
+          <div class="product-image">
+            <span class="discount-badge">20٪</span>
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <rect x="32" y="12" width="36" height="76" rx="8" fill="#111827"/>
+              <rect x="36" y="18" width="28" height="60" rx="5" fill="#60a5fa"/>
+              <circle cx="50" cy="83" r="3" fill="white"/>
+            </svg>
+          </div>
+          <h3 class="product-title">گوشی موبایل مدل S24 Ultra</h3>
+          <div class="price-row">
+            <span class="price">۱۲,۵۰۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۱۵,۶۰۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="discount-badge">35٪</span>
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <rect x="15" y="26" width="70" height="44" rx="8" fill="#cbd5e1"/>
+              <rect x="24" y="34" width="52" height="26" rx="4" fill="#0f172a"/>
+              <rect x="10" y="72" width="80" height="8" rx="4" fill="#94a3b8"/>
+            </svg>
+          </div>
+          <h3 class="product-title">لپ‌تاپ ۱۵ اینچی مناسب کار و دانشجویی</h3>
+          <div class="price-row">
+            <span class="price">۲۲,۹۰۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۳۵,۲۰۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="discount-badge">28٪</span>
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M36 18H64L70 34V82H30V34L36 18Z" fill="#e5e7eb"/>
+              <path d="M36 18H64L60 30H40L36 18Z" fill="#ef4444"/>
+              <rect x="36" y="42" width="28" height="18" rx="4" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <h3 class="product-title">قهوه‌ساز خانگی با طراحی مینیمال</h3>
+          <div class="price-row">
+            <span class="price">۴,۷۸۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۶,۶۵۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="discount-badge">45٪</span>
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M34 22L50 14L66 22L74 40L62 48V82H38V48L26 40L34 22Z" fill="#f59e0b"/>
+              <path d="M42 24H58L56 34H44L42 24Z" fill="white"/>
+            </svg>
+          </div>
+          <h3 class="product-title">هودی اسپرت مردانه چهار فصل</h3>
+          <div class="price-row">
+            <span class="price">۸۹۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۱,۶۲۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <span class="discount-badge">18٪</span>
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="26" fill="#fda4af"/>
+              <circle cx="50" cy="50" r="12" fill="white"/>
+              <rect x="46" y="20" width="8" height="12" rx="4" fill="#fecdd3"/>
+            </svg>
+          </div>
+          <h3 class="product-title">ساعت هوشمند با نمایشگر AMOLED</h3>
+          <div class="price-row">
+            <span class="price">۳,۳۹۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۴,۱۲۰,۰۰۰</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- BANNERS -->
+    <section class="section banner-grid">
+      <div class="banner green">
+        <div>
+          <h3>سوپرمارکت</h3>
+          <p>تحویل سریع کالاهای روزمره با تخفیف ویژه</p>
+        </div>
+        <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+          <rect x="18" y="32" width="52" height="34" rx="8" fill="white" fill-opacity="0.95"/>
+          <path d="M30 32C30 20 40 14 50 14C60 14 70 20 70 32" stroke="white" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="36" cy="72" r="5" fill="white"/>
+          <circle cx="62" cy="72" r="5" fill="white"/>
+        </svg>
+      </div>
+
+      <div class="banner blue">
+        <div>
+          <h3>دیجیتال و گجت</h3>
+          <p>جدیدترین کالاهای دیجیتال با قیمت رقابتی</p>
+        </div>
+        <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+          <rect x="28" y="12" width="44" height="76" rx="10" fill="white" fill-opacity="0.96"/>
+          <rect x="34" y="22" width="32" height="52" rx="6" fill="#38bdf8"/>
+          <circle cx="50" cy="80" r="3" fill="#0f172a"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+    <section class="section products-section">
+      <div class="products-header">
+        <h2 class="section-title" style="margin-bottom:0;">پرفروش‌ترین کالاها</h2>
+        <a href="#">مشاهده همه</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <rect x="22" y="30" width="56" height="36" rx="8" fill="#111827"/>
+              <circle cx="40" cy="48" r="6" fill="#22c55e"/>
+              <circle cx="60" cy="48" r="6" fill="#ef4444"/>
+            </svg>
+          </div>
+          <h3 class="product-title">دسته بازی بی‌سیم مخصوص کنسول و PC</h3>
+          <div class="price-row">
+            <span class="price">۱,۴۵۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۱,۷۹۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M28 68C28 50 38 34 50 34C62 34 72 50 72 68" stroke="#111827" stroke-width="10" stroke-linecap="round"/>
+              <rect x="24" y="62" width="12" height="20" rx="6" fill="#cbd5e1"/>
+              <rect x="64" y="62" width="12" height="20" rx="6" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <h3 class="product-title">هدفون بلوتوث با نویز کنسلینگ</h3>
+          <div class="price-row">
+            <span class="price">۲,۷۰۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۳,۱۲۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <rect x="24" y="18" width="52" height="64" rx="8" fill="#e2e8f0"/>
+              <rect x="32" y="28" width="36" height="20" rx="4" fill="#94a3b8"/>
+              <rect x="36" y="54" width="28" height="18" rx="4" fill="#0f172a"/>
+            </svg>
+          </div>
+          <h3 class="product-title">مایکروویو خانگی با برنامه پخت متنوع</h3>
+          <div class="price-row">
+            <span class="price">۸,۶۰۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۹,۳۰۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M38 20H62L68 34V80H32V34L38 20Z" fill="#fde68a"/>
+              <rect x="38" y="42" width="24" height="24" rx="6" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <h3 class="product-title">آبمیوه‌گیری چندکاره با موتور قدرتمند</h3>
+          <div class="price-row">
+            <span class="price">۳,۸۵۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۴,۲۰۰,۰۰۰</span>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <svg class="svg-72" viewBox="0 0 100 100" fill="none">
+              <path d="M36 20L50 14L64 20L72 34L62 42V82H38V42L28 34L36 20Z" fill="#60a5fa"/>
+              <path d="M43 24H57L55 32H45L43 24Z" fill="white"/>
+            </svg>
+          </div>
+          <h3 class="product-title">تیشرت مردانه نخی با چاپ مینیمال</h3>
+          <div class="price-row">
+            <span class="price">۴۹۰,۰۰۰</span>
+            <span class="price-unit">تومان</span>
+          </div>
+          <span class="old-price">۶۲۰,۰۰۰</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-badge">
+            <svg class="svg-24" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6H18V18H6V6Z" fill="white"/>
+              <path d="M9 9H15V15H9V9Z" fill="#ef4056"/>
+            </svg>
+          </div>
+          <span>digikala</span>
+        </div>
+
+        <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          بازگشت به بالا
+        </button>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>با دیجی‌کالا</h4>
+          <ul>
+            <li>اتاق خبر دیجی‌کالا</li>
+            <li>فروش در دیجی‌کالا</li>
+            <li>فرصت‌های شغلی</li>
+            <li>گزارش تخلف</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>خدمات مشتریان</h4>
+          <ul>
+            <li>پاسخ به پرسش‌های متداول</li>
+            <li>رویه‌های بازگرداندن کالا</li>
+            <li>شرایط استفاده</li>
+            <li>حریم خصوصی</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>راهنمای خرید</h4>
+          <ul>
+            <li>نحوه ثبت سفارش</li>
+            <li>روش‌های پرداخت</li>
+            <li>شیوه‌های ارسال</li>
+            <li>پیگیری سفارش</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>همراه ما باشید</h4>
+          <ul>
+            <li>اینستاگرام</li>
+            <li>تلگرام</li>
+            <li>لینکدین</li>
+            <li>آپارات</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        این صفحه یک طراحی آموزشی با HTML و CSS خالص است و برای تمرین شبیه‌سازی صفحه اصلی دیجی‌کالا ساخته شده است.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const slideItems = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    let current = 0;
+    const total = slideItems.length;
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === current ? ' active' : '');
+        dot.addEventListener('click', () => {
+          current = i;
+          updateSlider();
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      slides.style.transform = `translateX(${current * 100}%)`;
+      renderDots();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      current = (current + 1) % total;
+      updateSlider();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      current = (current - 1 + total) % total;
+      updateSlider();
+    });
+
+    setInterval(() => {
+      current = (current + 1) % total;
+      updateSlider();
+    }, 5000);
+
+    updateSlider();
+  </script>
+</body>
+</html>
